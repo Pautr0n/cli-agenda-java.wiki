@@ -1,4 +1,4 @@
-# CLI / Menú de la aplicación
+
 
 El paquete `menu/` contiene el sistema de menús que permite al usuario interactuar con la agenda desde la línea de comandos.
 
