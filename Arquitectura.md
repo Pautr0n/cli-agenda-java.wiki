@@ -1,55 +1,93 @@
 # Arquitectura del proyecto
 
-El proyecto sigue una arquitectura modular basada en separación de responsabilidades.
+El proyecto sigue un diseño modular inspirado en **arquitectura limpia y hexagonal**.  
+El núcleo del sistema (dominio) no depende de la infraestructura.  
+El acceso a datos es intercambiable mediante adaptadores DAO.
+
+---
+
+# 🗂 Estructura del proyecto
 
 ```
-/app
-    Main.java
-
-/controller
-    MenuController.java
-    (Controla el menú principal y la interacción con el usuario)
-
-/model
-    Tarea.java
-    Nota.java
-    Evento.java
-
-/service
-    TareaService.java
-    NotaService.java
-    EventoService.java
-
-/repository
-    TareaRepository.java
-    NotaRepository.java
-    EventoRepository.java
-
-/persistence
-    FilePersistence.java   ← Gestiona lectura y escritura en fichero
+src/main/java/
+ ├── application/          ← Punto de entrada previsto (Main)
+ │
+ ├── common/               ← Código compartido
+ │     ├── dao/            ← Interfaces genéricas DAO
+ │     │     └── GenericDAO.java
+ │     ├── exception/      ← Excepciones comunes
+ │     │     └── DataAccessException.java
+ │     ├── factory/        ← Fábricas abstractas de DAOs
+ │     │     └── DAOFactory.java
+ │     └── repository/     ← Repositorio genérico
+ │           └── EntityRepository.java
+ │
+ ├── menu/                 ← Menú CLI (previsto)
+ │     └── MenuController.java (pendiente)
+ │
+ ├── task/                 ← Dominio implementado
+ │     ├── enums/
+ │     │     ├── DoneType.java
+ │     │     └── PriorityType.java
+ │     ├── model/
+ │     │     └── Task.java
+ │     ├── repository/
+ │     │     └── TaskRepository.java
+ │     └── service/
+ │           └── TaskService.java
+ │
+ ├── note/                 ← Dominio previsto
+ │     ├── model/
+ │     ├── repository/
+ │     └── service/
+ │
+ ├── event/                ← Dominio previsto
+ │     ├── model/
+ │     ├── repository/
+ │     └── service/
+ │
+ └── infrastructure/       ← Implementaciones concretas de persistencia
+       ├── memory/
+       │     ├── dao/
+       │     │     └── MemoryTaskDAOAdapter.java
+       │     └── factory/
+       │           └── MemoryDAOFactory.java
+       │
+       ├── mongodb/
+       │     ├── dao/
+       │     │     └── MongoDBTaskDAOAdapter.java
+       │     ├── factory/
+       │     │     └── MongoDBDAOFactory.java
+       │     └── connection/
+       │           └── (Pendiente)
+       │
+       └── sql/
+             ├── connection/
+             │     └── DBConnection.java
+             ├── dao/
+             │     └── MySQLTaskDAOAdapter.java
+             └── factory/
+                   └── MySQLDAOFactory.java
 ```
 
 ---
 
-## Descripción de cada capa
+# 🔄 Flujo general
 
-### **app**
-Punto de entrada del programa (`Main`).
+```
+Usuario → CLI (menu/) → Servicios (service/) → Repositorios → DAO → Infraestructura
+```
 
-### **controller**
-Gestiona la interacción con el usuario:
-- muestra menús
-- recibe su elección
-- llama al service correspondiente
+---
 
-### **model**
-Clases que representan los tipos principales de datos: Tarea, Nota y Evento.
+# 🧱 Filosofía del proyecto
 
-### **service**
-Lógica de negocio: crear, editar, listar, eliminar.
+- **Dominio independiente de infraestructura**  
+- **DAO + Factory Pattern** para desacoplar bases de datos  
+- **Repositorios por entidad**  
+- **Servicios con lógica de negocio real**  
+- **Adaptadores por tecnología**:
+  - Memoria
+  - MongoDB
+  - MySQL
 
-### **repository**
-Almacena los elementos en memoria durante la ejecución.
-
-### **persistence**
-Guarda y carga los datos en un fichero.
