@@ -1,6 +1,5 @@
-# Guía de uso
 
-Esta sección explica cómo utilizar la aplicación cuando el menú y la aplicación principal estén implementados.
+## Esta sección explica cómo utilizar la aplicación cuando el menú y la aplicación principal estén implementados.
 
 ---
 
