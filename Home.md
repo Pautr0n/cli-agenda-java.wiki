@@ -18,7 +18,6 @@ El proyecto está basado en una arquitectura limpia dividida en capas de dominio
 - [Dominios: Task, Note y Event](./Dominios)
 - [Persistencia y acceso a datos](./Persistencia)
 - [CLI / Menú de la aplicación](./CLI)
-- [Contribución](./Contribucion)
 
 ---
 
