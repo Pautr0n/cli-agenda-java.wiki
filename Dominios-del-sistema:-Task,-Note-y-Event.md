@@ -10,11 +10,7 @@
 
 ### Atributos:
 
-- `id`
-- `title`
-- `description`
-- `priority` (enum `PriorityType`)
-- `done` (enum `DoneType`)
+`id``title``description``priority` (enum `PriorityType`)`done` (enum `DoneType`)
 
 ### Repositorio:  
 `task/repository/TaskRepository.java`
