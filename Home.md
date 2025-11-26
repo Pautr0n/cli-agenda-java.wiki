@@ -11,16 +11,6 @@ El proyecto está basado en una arquitectura limpia dividida en capas de dominio
 
 ---
 
-## 📚 Índice
-
-- [Arquitectura del proyecto](./Arquitectura)
-- [Guía de uso](./Guia-de-uso)
-- [Dominios: Task, Note y Event](./Dominios)
-- [Persistencia y acceso a datos](./Persistencia)
-- [CLI / Menú de la aplicación](./CLI)
-
----
-
 ## 🧩 Estado actual del proyecto (Noviembre 2025)
 
 - El módulo **task** está implementado (modelo, servicio, repositorio, DAO adapters).
