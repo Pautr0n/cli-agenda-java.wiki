@@ -1,31 +1,45 @@
-
 # CLI-Agenda-Java
 
 Bienvenido a la Wiki del proyecto **cli-agenda-java**.  
-Aquí encontrarás toda la documentación necesaria para entender cómo funciona la agenda, cómo está organizada y cómo puedes utilizarla o contribuir al proyecto.
+Este proyecto forma parte de un sistema de agenda modular, extensible y multiplataforma, diseñado para funcionar en consola y permitir gestionar:
+
+- Tareas  
+- Notas  
+- Eventos
+
+El proyecto está basado en una arquitectura limpia dividida en capas de dominio, infraestructura y aplicación, con acceso a datos desacoplado mediante adaptadores y fábricas DAO.
 
 ---
 
-##  Índice
+## 📚 Índice
 
 - [Arquitectura del proyecto](./Arquitectura)
 - [Guía de uso](./Guia-de-uso)
-- [Dominios: Tareas, Notas y Eventos](./Dominios)
-- [Persistencia de datos](./Persistencia)
-- [CLI / Menú principal](./CLI)
+- [Dominios: Task, Note y Event](./Dominios)
+- [Persistencia y acceso a datos](./Persistencia)
+- [CLI / Menú de la aplicación](./CLI)
 - [Contribución](./Contribucion)
 
 ---
 
-## Descripción general
+## 🧩 Estado actual del proyecto (Noviembre 2025)
 
-Este proyecto es una agenda que funciona por línea de comandos (*CLI*).  
-Permite gestionar:
+- El módulo **task** está implementado (modelo, servicio, repositorio, DAO adapters).
+- Los módulos **note** y **event** están definidos a nivel de estructura, y se implementarán igual que `task`.
+- Existen adaptadores DAO para:
+  - Memoria  
+  - MongoDB  
+  - MySQL  
+- La capa `application/` y el menú (`menu/`) están preparados para recibir el Main y el controlador CLI.
 
-- Tareas  
-- Notas  
-- Eventos  
+---
 
-El usuario puede crear, listar, editar y eliminar elementos mediante un menú interactivo en consola.  
-El proyecto sigue una estructura modular basada en **separación de responsabilidades** y **arquitectura limpia**.
+## 🎯 Objetivo del proyecto
+
+Crear una agenda por línea de comandos capaz de:
+
+- Crear, listar, editar y borrar tareas, notas y eventos.  
+- Cambiar la infraestructura de persistencia fácilmente (memoria, MongoDB o MySQL).  
+- Trabajar con un menú interactivo que gestione todas las operaciones.  
+
 
