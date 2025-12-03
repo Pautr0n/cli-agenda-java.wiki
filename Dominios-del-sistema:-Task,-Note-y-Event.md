@@ -1,67 +1,126 @@
+# Dominio del Proyecto
 
-## El dominio define los modelos y su lógica inmediata.
+El dominio define los **modelos de negocio** y su **lógica inmediata**,
+organizados por *features* (task, note, event).\
+Cada dominio cuenta con su propio **modelo**, **repositorio** y
+**servicio**, manteniendo las entidades **independientes entre sí**.
 
----
+------------------------------------------------------------------------
 
-# 🟦 Task (implementado)
+## 🟦 Task (implementado)
 
-### Modelo:  
+### Modelo
+
 `task/model/Task.java`
 
-### Atributos:
+### Atributos principales
 
-1.titulo (String)
-2.Contenido (String)
-3.fecha expiracion (String)
-4.prioridad. (si no se pone se genera por defecto)
+-   `id`
+-   `title` (String)
+-   `content` (String)
+-   `expirationDate` (String / Date)
+-   `priority` (valor por defecto si no se especifica)
+-   `doneStatus`
 
-### Repositorio:  
+### Repositorio
+
 `task/repository/TaskRepository.java`
 
-### Servicio:  
+### Servicio
+
 `task/service/TaskService.java`
 
----
+El dominio **Task** permite: - Crear tareas - Listar tareas - Listar
+tareas pendientes y completadas - Obtener tareas por ID - Actualizar
+tareas - Marcar tareas como completadas - Eliminar tareas
 
-# 🟨 Note (pendiente)
+------------------------------------------------------------------------
 
-El dominio `note` tiene la estructura preparada:
+## 🟨 Note (implementado)
 
-```
-note/model/
-note/repository/
-note/service/
-```
+### Estructura
 
-### Modelo previsto:
+    note/model/
+    note/repository/
+    note/service/
+    note/dto/
+    note/mapper/
 
-- `id`
-- `title`
-- `content`
+### Modelo
 
----
+`note/model/Note.java`
 
-# 🟥 Event (pendiente)
+### Atributos principales
 
-Estructura preparada:
+-   `id`
+-   `title`
+-   `content`
+-   `creationDate`
 
-```
-event/model/
-event/repository/
-event/service/
-```
+### Repositorio
 
-### Modelo previsto:
+`note/repository/NoteRepository.java`
 
-- `id`
-- `title`
-- `description`
-- `date`
-- `location`
+### Servicio
 
----
+`note/service/NoteService.java`
 
-# 🔁 Relación entre los dominios
+El dominio **Note** permite: - Crear notas - Listar notas - Obtener
+notas por ID - Actualizar notas - Eliminar notas
 
-Las entidades son independientes.  
-Cada una tiene su propio repositorio, servicio y DAO.
+------------------------------------------------------------------------
+
+## 🟥 Event (implementado)
+
+### Estructura
+
+    event/model/
+    event/repository/
+    event/service/
+    event/dto/
+    event/mapper/
+
+### Modelo
+
+`event/model/Event.java`
+
+### Atributos principales
+
+-   `id`
+-   `title`
+-   `description`
+-   `date`
+-   `location`
+
+### Repositorio
+
+`event/repository/EventRepository.java`
+
+### Servicio
+
+`event/service/EventService.java`
+
+El dominio **Event** permite: - Crear eventos - Listar eventos - Obtener
+eventos por ID - Actualizar eventos - Eliminar eventos - Listar próximos
+eventos
+
+------------------------------------------------------------------------
+
+## 🔁 Relación entre los dominios
+
+-   Las entidades **Task**, **Note** y **Event** son **independientes
+    entre sí**.
+-   Cada dominio dispone de su propio:
+    -   Modelo
+    -   Repositorio
+    -   Servicio
+    -   DAO (a través de Factory)
+-   No existen dependencias directas entre dominios.
+-   Todos los dominios comparten la **misma infraestructura de
+    persistencia SQL**.
+
+------------------------------------------------------------------------
+
+Este diseño garantiza: - Alta cohesión dentro de cada dominio - Bajo
+acoplamiento entre dominios - Facilidad de mantenimiento - Escalabilidad
+del sistema
