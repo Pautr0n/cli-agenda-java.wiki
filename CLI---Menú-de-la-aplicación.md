@@ -1,143 +1,137 @@
+# Sistema de Menús (CLI)
 
+El sistema de menús permite al usuario interactuar con la agenda desde
+la línea de comandos.\
+La lógica de impresión de menús y resultados se centraliza en la clase:
 
-El paquete `menu/` contiene el sistema de menús que permite al usuario interactuar con la agenda desde la línea de comandos.
-
-La arquitectura prevista se basa en:
-
-- **Un menú principal**
-- **Tres submenús**, uno para cada tipo de entidad:
-  - Menú de tareas
-  - Menú de notas
-  - Menú de eventos
-
-Actualmente el paquete existe pero está vacío, a la espera de implementar esta lógica.
-
----
-
-# 🧭 Clase principal del menú
-
-La clase prevista es:
-
-```
-menu/MenuController.java
+``` java
+common.utils.PrintMenus
 ```
 
-o bien:
+Desde aquí se generan: - El **menú principal** - El **menú de tareas** -
+El **menú de notas** - Menús internos de listado y actualización -
+Impresiones de detalle, listados y mensajes de confirmación
 
+> Nota: la navegación (lectura de opción, bucles, llamadas a servicios,
+> etc.) se gestiona desde las clases de menú/controlador, mientras que
+> `PrintMenus` se encarga únicamente de mostrar la información por
+> consola.
+
+------------------------------------------------------------------------
+
+## 🧭 Menú principal
+
+El menú principal se muestra mediante el método `printMainMenu()`:
+
+``` text
+ ||#############################
+ ||#                           #
+ ||#        YYYY-MM-DD         #
+ ||#  ***     AGENDA    ***    #
+ ||#                           #
+ ||#     Elige una opción:     #
+ ||#   1. Gestionar tareas     #
+ ||#   2. Gestionar notas      #
+ ||#   3. Gestionar eventos    #
+ ||#   0. Salir                #
 ```
-menu/Menu.java
-```
 
-El nombre exacto queda a elección del equipo, pero sus responsabilidades están claras:
+### Opciones principales
 
-### ✔ Responsabilidades del MenuController
-- Mostrar el menú principal
-- Leer la opción del usuario
-- Redirigir al submenú correspondiente
-- Mantener el flujo de la aplicación
-- Llamar a los servicios (`TaskService`, `NoteService`, `EventService`)
-- No contener lógica de negocio (solo interacción)
+-   **1. Gestionar tareas** → redirige al submenú de tareas\
+-   **2. Gestionar notas** → redirige al submenú de notas\
+-   **3. Gestionar eventos** → redirige al submenú de eventos\
+-   **0. Salir** → termina la aplicación
 
----
+------------------------------------------------------------------------
 
-# 📋 Menú principal (diseño definitivo)
+## 🟦 Submenú de tareas
 
-```
-===== AGENDA =====
-
-1. Gestionar tareas
-2. Gestionar notas
-3. Gestionar eventos
-0. Salir
-```
-
-El menú principal **solo decide a qué submenú entrar**.
-
----
-
-# 🟦 Submenú de tareas
-
-```
-===== TAREAS =====
-
+``` text
+***** MENÚ DE TAREAS ****
 1. Crear tarea
 2. Listar tareas
-3. Editar tarea
-4. Eliminar tarea
-0. Volver al menú principal
+3. Ver tarea por ID
+4. Marcar tarea como completada
+5. Actualizar tarea
+6. Eliminar tarea
+0. Volver
 ```
 
-### Operaciones previstas:
-- Crear una tarea mediante `TaskService`
-- Mostrar todas las tareas almacenadas
-- Editar propiedades: título, descripción, prioridad, estado
-- Eliminar una tarea por ID
+### Operaciones disponibles
 
----
+1.  **Crear tarea**
+    -   Muestra resumen con ID, título, contenido, fecha límite,
+        prioridad y estado.
+2.  **Listar tareas**
+    -   Todas, pendientes o completadas.
+3.  **Ver tarea por ID**
+    -   Muestra el detalle completo de la tarea.
+4.  **Marcar tarea como completada**
+    -   Cambia el estado de la tarea.
+5.  **Actualizar tarea**
+    -   Permite modificar título, contenido, fecha o prioridad.
+6.  **Eliminar tarea**
+    -   Elimina la tarea por ID.
+7.  **Volver**
+    -   Regresa al menú principal.
 
-# 🟨 Submenú de notas
+------------------------------------------------------------------------
 
-```
-===== NOTAS =====
+## 🟨 Submenú de notas
 
+``` text
+***** MENÚ DE NOTAS ****
 1. Crear nota
 2. Listar notas
-3. Editar nota
-4. Eliminar nota
-0. Volver al menú principal
+3. Ver nota por ID
+4. Actualizar nota
+5. Eliminar nota
+0. Volver
 ```
 
-### Cuando Note esté implementado:
-- Gestionará el flujo usando `NoteService`
+### Operaciones disponibles
 
----
+1.  **Crear nota**
+2.  **Listar notas**
+3.  **Ver nota por ID**
+4.  **Actualizar nota**
+5.  **Eliminar nota**
+6.  **Volver**
 
-# 🟥 Submenú de eventos
+------------------------------------------------------------------------
 
-```
-===== EVENTOS =====
+## 🟥 Menú de eventos
 
-1. Crear evento
-2. Listar eventos
-3. Editar evento
-4. Eliminar evento
-0. Volver al menú principal
-```
+Se accede desde el menú principal mediante la opción **3. Gestionar
+eventos**.\
+Incluye operaciones de crear, listar, actualizar y eliminar eventos
+mediante `EventService`.
 
-### Cuando Event esté implementado:
-- Gestionará el flujo usando `EventService`
+------------------------------------------------------------------------
 
----
+## 🔁 Flujo general
 
-# 🔁 Flujo previsto de ejecución
-
-```
-Main (en application/)
-    ↓
-MenuController
-    ↓
-Submenú correspondiente
-    ↓
-Servicios (TaskService, NoteService, EventService)
-    ↓
-Repositorios
-    ↓
-DAO (dependiendo de la infraestructura activa)
+``` text
+Menú Principal
+   ↓
+Submenú
+   ↓
+Servicio correspondiente
+   ↓
+Repositorio / DAO
+   ↓
+Base de datos SQL (Docker)
+   ↓
+PrintMenus
 ```
 
----
+------------------------------------------------------------------------
 
-# 🧱 Estado actual del menú
+## 🎯 Objetivo del diseño de menús
 
-- El paquete `menu/` existe  
-- El controlador aún no ha sido implementado  
-- Esta documentación describe la estructura final que tendrá  
+-   Interfaz clara y guiada por consola\
+-   Separación entre impresión y lógica de negocio\
+-   Extensibilidad a nuevas funcionalidades\
+-   Experiencia de usuario homogénea
 
----
-
-# 🚀 Objetivo del diseño
-
-- Interfaz clara y simple para el usuario
-- Tres flujos independientes según la entidad
-- Controlador sin lógica de negocio (solo interacción)
-- Arquitectura limpia y escalable
