@@ -1,86 +1,32 @@
 
-# Uso de la Aplicación (CLI Agenda Java)
+# Guía de uso -- CLI Agenda Java
 
-Esta sección explica cómo utilizar la aplicación **CLI Agenda Java**,
-incluyendo la ejecución del programa y la gestión del entorno de base de
-datos con Docker.
+Esta sección explica **cómo descargar, compilar y ejecutar el
+proyecto**, así como la **gestión del entorno MySQL con Docker**.
 
 ------------------------------------------------------------------------
 
-## ▶️ Ejecución del programa
+## 📥 Clonar el repositorio
 
-Una vez compilado el proyecto, desde la raíz del repositorio:
+Desde un terminal:
+
+``` bash
+git clone https://github.com/Pautr0n/cli-agenda-java.git
+cd cli-agenda-java
+```
+
+------------------------------------------------------------------------
+
+## ▶️ Ejecutar la aplicación en local
+
+Una vez dentro del proyecto:
 
 ``` bash
 mvn clean package
 java -jar target/cli-agenda-java.jar
 ```
 
-------------------------------------------------------------------------
-
-## 📌 Menú principal
-
-Al iniciar la aplicación se muestra el siguiente menú:
-
-``` text
-===== AGENDA =====
-
-1. Gestionar tareas
-2. Gestionar notas
-3. Gestionar eventos
-0. Salir
-```
-
-Desde aquí el usuario accede a cada uno de los módulos.
-
-------------------------------------------------------------------------
-
-## ✏️ Gestión de tareas
-
-### Crear una tarea
-
-El usuario introduce: - Título - Contenido - Fecha de expiración -
-Prioridad (`LOW`, `MEDIUM`, `HIGH`)
-
-Al crearse, se muestra un resumen de la tarea generada.
-
-------------------------------------------------------------------------
-
-### Listar tareas
-
-Se permite listar: - Todas - Pendientes - Completadas
-
-Ejemplo de salida:
-
-``` text
-ID: 1 | Comprar pan | Prioridad: LOW | Estado: NOT_DONE
-ID: 2 | Cita dentista | Prioridad: HIGH | Estado: DONE
-```
-
-------------------------------------------------------------------------
-
-### Ver, actualizar y eliminar tareas
-
-Desde el submenú de tareas se permite: - Ver una tarea por ID -
-Actualizar título, contenido, fecha o prioridad - Marcar una tarea como
-completada - Eliminar una tarea
-
-------------------------------------------------------------------------
-
-## 📝 Gestión de notas
-
-Desde el submenú de notas se puede: - Crear una nota - Listar todas las
-notas - Ver una nota por ID - Actualizar una nota - Eliminar una nota
-
-Cada nota incluye: - Título - Contenido - Fecha de creación automática
-
-------------------------------------------------------------------------
-
-## 📅 Gestión de eventos
-
-Desde el submenú de eventos se puede: - Crear eventos - Listar eventos -
-Ver eventos por ID - Actualizar eventos - Eliminar eventos - Listar
-próximos eventos
+Esto compilará el proyecto y lanzará la aplicación CLI.
 
 ------------------------------------------------------------------------
 
@@ -90,7 +36,7 @@ próximos eventos
 
 -   El archivo `docker-compose.yml` debe estar en la raíz del proyecto.
 -   Tener instalado **Docker Desktop**.
--   Disponer de Docker en ejecución.
+-   Tener Docker en ejecución.
 
 ------------------------------------------------------------------------
 
@@ -100,6 +46,9 @@ próximos eventos
 docker compose up --build
 ```
 
+Este comando: - Construye la imagen - Arranca el contenedor - Crea
+automáticamente la base de datos y las tablas
+
 ------------------------------------------------------------------------
 
 ### ⏹️ Detener el servicio
@@ -107,6 +56,8 @@ docker compose up --build
 ``` bash
 docker compose down
 ```
+
+Detiene el contenedor y libera los servicios.
 
 ------------------------------------------------------------------------
 
@@ -137,5 +88,7 @@ docker compose down -v
 
 ------------------------------------------------------------------------
 
-Esta guía permite ejecutar el proyecto tanto en modo local como
-conectado a la base de datos en Docker.
+Esta guía cubre únicamente la **puesta en marcha del proyecto y la
+gestión del entorno Docker**.\
+El uso funcional de la aplicación se describe en las páginas de
+**Sistema de Menús** y **Dominios**.
